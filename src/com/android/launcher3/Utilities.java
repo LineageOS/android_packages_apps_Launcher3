@@ -917,4 +917,8 @@ public final class Utilities {
     public static boolean shouldReduceWorkspaceBlurUsage(Context context) {
         return context.getResources().getBoolean(R.bool.reduce_workspace_blur_usage);
     }
+
+    public static boolean isWorkspaceEditAllowed(Context context) {
+        return !LauncherPrefs.WORKSPACE_LOCK.get(context);
+    }
 }

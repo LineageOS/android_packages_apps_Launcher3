@@ -47,6 +47,7 @@ import com.android.launcher3.R.dimen
 import com.android.launcher3.R.drawable
 import com.android.launcher3.R.layout
 import com.android.launcher3.Reorderable
+import com.android.launcher3.Utilities
 import com.android.launcher3.dragndrop.DraggableView
 import com.android.launcher3.popup.Poppable
 import com.android.launcher3.popup.PoppableType
@@ -153,6 +154,9 @@ open class LauncherAppWidgetHostView(context: Context) :
     }
 
     override fun onLongClick(view: View): Boolean {
+        if (!Utilities.isWorkspaceEditAllowed(context)) {
+            return true
+        }
         beforeDragStart()
         view.performLongClick()
         return true
