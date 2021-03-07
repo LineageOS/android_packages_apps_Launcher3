@@ -21,6 +21,7 @@
         launcher:name="2_by_2"
         launcher:numRows="2"
         launcher:numColumns="2"
+        launcher:numAllAppsColumns="4"
         launcher:numFolderRows="2"
         launcher:numFolderColumns="2"
         launcher:numHotseatIcons="2"
@@ -32,14 +33,14 @@
             launcher:name="Super Short Stubby"
             launcher:minWidthDps="200"
             launcher:minHeightDps="200"
-            launcher:iconImageSize="48"
+            launcher:iconImageSize="120"
             launcher:canBeDefault="true" />
 
         <display-option
             launcher:name="Shorter Stubby"
             launcher:minWidthDps="200"
             launcher:minHeightDps="300"
-            launcher:iconImageSize="48"
+            launcher:iconImageSize="120"
             launcher:canBeDefault="true" />
 
     </grid-option>
@@ -48,6 +49,7 @@
         launcher:name="3_by_3"
         launcher:numRows="3"
         launcher:numColumns="3"
+        launcher:numAllAppsColumns="4"
         launcher:numFolderRows="2"
         launcher:numFolderColumns="3"
         launcher:numHotseatIcons="3"
@@ -60,14 +62,14 @@
             launcher:name="Super Short Stubby"
             launcher:minWidthDps="255"
             launcher:minHeightDps="300"
-            launcher:iconImageSize="48"
+            launcher:iconImageSize="85"
             launcher:canBeDefault="true" />
 
         <display-option
             launcher:name="Shorter Stubby"
             launcher:minWidthDps="255"
             launcher:minHeightDps="400"
-            launcher:iconImageSize="48"
+            launcher:iconImageSize="85"
             launcher:canBeDefault="true" />
 
     </grid-option>
@@ -76,9 +78,9 @@
         launcher:name="4_by_5"
         launcher:numRows="5"
         launcher:numColumns="4"
-        launcher:numFolderRows="4"
-        launcher:numFolderColumns="4"
-        launcher:numHotseatIcons="5"
+        launcher:numFolderRows="3"
+        launcher:numFolderColumns="3"
+        launcher:numHotseatIcons="4"
         launcher:numExtendedHotseatIcons="6"
         launcher:dbFile="launcher_4_by_5.db"
         launcher:inlineNavButtonsEndSpacing="@dimen/taskbar_button_margin_split"
@@ -91,35 +93,35 @@
             launcher:name="Short Stubby"
             launcher:minWidthDps="275"
             launcher:minHeightDps="420"
-            launcher:iconImageSize="46"
+            launcher:iconImageSize="65"
             launcher:canBeDefault="true" />
 
         <display-option
             launcher:name="Stubby"
             launcher:minWidthDps="255"
             launcher:minHeightDps="450"
-            launcher:iconImageSize="46"
+            launcher:iconImageSize="65"
             launcher:canBeDefault="true" />
 
         <display-option
             launcher:name="Nexus S"
             launcher:minWidthDps="296"
             launcher:minHeightDps="491.33"
-            launcher:iconImageSize="46"
+            launcher:iconImageSize="65"
             launcher:canBeDefault="true" />
 
         <display-option
             launcher:name="Nexus 4"
             launcher:minWidthDps="359"
             launcher:minHeightDps="567"
-            launcher:iconImageSize="50"
+            launcher:iconImageSize="65"
             launcher:canBeDefault="true" />
 
         <display-option
             launcher:name="Nexus 5"
             launcher:minWidthDps="335"
             launcher:minHeightDps="567"
-            launcher:iconImageSize="50"
+            launcher:iconImageSize="65"
             launcher:canBeDefault="true" />
 
     </grid-option>
