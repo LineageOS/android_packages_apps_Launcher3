@@ -37,6 +37,13 @@
         launcher:logIdOn="613"
         launcher:logIdOff="614" />
 
+    <SwitchPreferenceCompat
+        android:key="pref_allapps_themed_icons"
+        android:title="@string/pref_themed_icons_title"
+        android:summary="@string/pref_themed_icons_summary"
+        android:defaultValue="false"
+        android:persistent="true" />
+
     <PreferenceScreen
         android:key="home_search_bar_settings"
         android:persistent="false"
