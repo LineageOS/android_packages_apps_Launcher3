@@ -36,7 +36,9 @@ import com.android.launcher3.display.DisplayController.Companion.getNavigationMo
 import com.android.launcher3.display.LauncherDisplayInfo
 import com.android.launcher3.icons.IconNormalizer
 import com.android.launcher3.model.data.ItemInfo
+import com.android.launcher3.taskbar.TaskbarManagerImpl.ENABLE_TASKBAR_URI
 import com.android.launcher3.util.PrettyPrinter
+import com.android.launcher3.util.SettingsCache
 import com.android.systemui.shared.Flags
 import java.io.PrintWriter
 import kotlin.math.abs
@@ -259,6 +261,9 @@ data class DeviceProfile(
 
     /** Returns the padding for hotseat view */
     fun getHotseatLayoutPadding(context: Context): Rect {
+        val isTaskbarPresent =
+            deviceProperties.taskbarConfiguration.isTaskbarPresent &&
+                SettingsCache.INSTANCE.get(context).getValue(ENABLE_TASKBAR_URI)
         val hotseatBarPadding = Rect()
         if (isVerticalBarLayout) {
             // The hotseat icons will be placed in the middle of the hotseat cells.
@@ -314,7 +319,7 @@ data class DeviceProfile(
             } else {
                 hotseatBarPadding.left += qsbWidth
             }
-        } else if (deviceProperties.taskbarConfiguration.isTaskbarPresent) {
+        } else if (isTaskbarPresent) {
             // Center the QSB vertically with hotseat
             val hotseatBarBottomPadding = hotseatBarBottomPadding
             val hotseatBarTopPadding =
