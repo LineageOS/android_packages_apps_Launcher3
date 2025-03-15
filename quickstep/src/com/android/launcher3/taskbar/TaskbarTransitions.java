@@ -58,6 +58,8 @@ public class TaskbarTransitions extends BarTransitions implements
         applyLightsOut(false /*animate*/, true /*force*/);
         if (mContext.isPhoneButtonNavMode()) {
             mBarBackground.setOverrideAlpha(1);
+        } else if (mContext.isPhoneGestureNavMode() && !mContext.isNavbarHintEnabled()) {
+            mBarBackground.setOverrideAlpha(0);
         }
     }
 
