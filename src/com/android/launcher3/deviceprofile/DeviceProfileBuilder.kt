@@ -36,6 +36,7 @@ import com.android.launcher3.deviceprofile.WorkspaceProfile.Factory.createWorksp
 import com.android.launcher3.deviceprofile.parser.DisplayOptionSpec
 import com.android.launcher3.display.LauncherDisplayInfo
 import com.android.launcher3.model.data.ItemInfo
+import com.android.launcher3.qsb.OSEManager
 import com.android.launcher3.responsive.CalculatedCellSpec
 import com.android.launcher3.responsive.CalculatedResponsiveSpec
 import com.android.launcher3.responsive.HotseatSpecsProvider
@@ -216,6 +217,7 @@ class DeviceProfileBuilder(
             )
         responsiveWorkspaceCellSpec =
             workspaceCellSpecs.getCalculatedSpec(responsiveAspectRatio, deviceProperties.heightPx)
+        val isOseEnabled = OSEManager.isOseWidgetEnabled(context)
         val hotseatProfileInitialValues =
             createHotseatProfileInitialValues(
                 /*deviceProperties*/
@@ -228,6 +230,7 @@ class DeviceProfileBuilder(
                 isVerticalBarLayout, /*responsiveWorkspaceCellSpec*/
                 responsiveWorkspaceCellSpec,
                 showQsbInHotseat,
+                isOseEnabled,
             )
         var allAppsTopPadding = deviceProperties.insets.top
         val numFolderRows = inv.numFolderRows[typeIndex]
