@@ -51,6 +51,7 @@ data class DeviceProperties(
     val insets: Rect,
     val deviceConfiguration: DeviceConfiguration,
     val taskbarConfiguration: TaskbarConfiguration,
+    val isDefaultLandscape: Boolean,
 ) {
 
     /**
@@ -88,13 +89,15 @@ data class DeviceProperties(
         ): DeviceProperties =
             createDeviceProperties(
                 isLargeScreen = info.isLargeScreen(windowBounds),
-                windowBounds,
-                deviceConfiguration,
-                isTaskbarDrawnInProcess,
+                isDefaultLandscape = info.isDefaultLandscape,
+                windowBounds = windowBounds,
+                deviceConfiguration = deviceConfiguration,
+                isTaskbarDrawnInProcess = isTaskbarDrawnInProcess,
             )
 
         fun createDeviceProperties(
             isLargeScreen: Boolean,
+            isDefaultLandscape: Boolean,
             windowBounds: WindowBounds,
             deviceConfiguration: DeviceConfiguration,
             isTaskbarDrawnInProcess: Boolean,
@@ -130,6 +133,7 @@ data class DeviceProperties(
                                 (taskbarOrBubbleBarOnPhones &&
                                     deviceConfiguration.isGestureMode)) && isTaskbarDrawnInProcess
                     ),
+                isDefaultLandscape = isDefaultLandscape,
             )
         }
     }

@@ -190,6 +190,7 @@ class TaskbarUiState {
         private val fallbackDeviceProperties: DeviceProperties by lazy {
             DeviceProperties.createDeviceProperties(
                 isLargeScreen = true,
+                isDefaultLandscape = false,
                 windowBounds = WindowBounds(1, 1, 1, 1, /* rotation hint */ -1),
                 deviceConfiguration =
                     DeviceConfiguration(
