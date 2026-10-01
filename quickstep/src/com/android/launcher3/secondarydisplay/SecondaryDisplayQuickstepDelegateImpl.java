@@ -21,11 +21,14 @@ import static com.android.launcher3.Flags.useLauncherInputTokenInRecentsWindow;
 import static com.android.launcher3.util.Executors.getTaskbarUiThread;
 import static com.android.launcher3.util.OnboardingPrefs.ALL_APPS_VISITED_COUNT;
 import static com.android.window.flags.Flags.delegateEmbeddedWindowFocusToHost;
+import static com.android.quickstep.fallback.RecentsState.HIDDEN;
+import static com.android.quickstep.util.ActiveGestureLog.INTENT_EXTRA_LOG_TRACE_ID;
 
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.util.Log;
 import android.view.Display;
 import android.view.KeyEvent;
@@ -40,6 +43,7 @@ import com.android.launcher3.dagger.ActivityContextSingleton;
 import com.android.launcher3.model.data.PredictedContainerInfo;
 import com.android.launcher3.taskbar.TaskbarActivityContext;
 import com.android.launcher3.util.ContextTracker.ActivityTracker;
+import com.android.launcher3.util.window.WindowManagerProxy;
 import com.android.launcher3.views.ActivityContext;
 import com.android.quickstep.BaseContainerInterface;
 import com.android.quickstep.OverviewComponentObserver;
@@ -140,7 +144,9 @@ public final class SecondaryDisplayQuickstepDelegateImpl extends SecondaryDispla
 
     @Override
     boolean enableTaskbarConnectedDisplays() {
-        return DesktopExperienceFlags.ENABLE_TASKBAR_CONNECTED_DISPLAYS.isTrue();
+        // Built-in secondary displays don't get the connected display taskbar
+        return DesktopExperienceFlags.ENABLE_TASKBAR_CONNECTED_DISPLAYS.isTrue()
+                && WindowManagerProxy.INSTANCE.get(mContext).isExternalDisplay(mContext);
     }
 
     @Override
@@ -151,6 +157,21 @@ public final class SecondaryDisplayQuickstepDelegateImpl extends SecondaryDispla
                 conn.getTaskbarManager().getTaskbarForDisplay(displayId);
         if (currentDisplayTaskbarContext != null) {
             getTaskbarUiThread().execute(currentDisplayTaskbarContext::openTaskbarAllApps);
+        }
+    }
+
+    @Override
+    void onHomeIntent(Intent intent) {
+        if (intent.hasExtra(INTENT_EXTRA_LOG_TRACE_ID)) {
+            // Recents transitions on this display launch the home intent to show the recents
+            // window on top of it, don't hide the recents window that was just shown
+            return;
+        }
+        // When recents was opened on top of the secondary display launcher, going home doesn't
+        // trigger a transition that would hide it, so hide it here instead
+        RecentsSurfaceManager recentsSurfaceManager = getVisibleRecentsSurfaceManager();
+        if (recentsSurfaceManager != null) {
+            recentsSurfaceManager.getStateManager().goToState(HIDDEN, false /* animated */);
         }
     }
 

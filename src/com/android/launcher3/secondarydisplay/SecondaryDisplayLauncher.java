@@ -121,14 +121,16 @@ public class SecondaryDisplayLauncher extends BaseActivity implements BgDataMode
         mModel = LauncherAppState.getInstance(this).getModel();
         mDragController = new SecondaryDragController(this);
         mSecondaryDisplayDelegate = getActivityComponent().getSecondaryDisplayDelegate();
+        boolean isInternalDisplay = ApiWrapper.INSTANCE.get(this).isInternalDisplay(getDisplay());
         mOnlyAppDrawer = getResources().getBoolean(R.bool.config_secondaryLauncherOnlyAppDrawer)
-                && ApiWrapper.INSTANCE.get(this).isInternalDisplay(getDisplay());
+                && isInternalDisplay;
 
         var dp = InvariantDeviceProfile.INSTANCE.get(this)
                 .createDeviceProfileForSecondaryDisplay(this);
         var allAppsProfile = AllAppsProfile.Factory.autoResizeAllAppsCells(dp.getAllAppsProfile());
-        if (mOnlyAppDrawer) {
-            // The apps view spans the whole display, don't center it like on large screens
+        if (isInternalDisplay) {
+            // The side padding centers the columns in the full display width, but the apps view is
+            // either sized to fit its columns or, in app drawer only mode, meant to fill the display
             Rect padding = new Rect(allAppsProfile.getPadding());
             padding.left = padding.right = 0;
             allAppsProfile = allAppsProfile.copy(allAppsProfile.getBorderSpacePx(),
@@ -225,6 +227,8 @@ public class SecondaryDisplayLauncher extends BaseActivity implements BgDataMode
         super.onNewIntent(intent);
 
         if (Intent.ACTION_MAIN.equals(intent.getAction())) {
+            mSecondaryDisplayDelegate.onHomeIntent(intent);
+
             // Hide keyboard.
             final View v = getWindow().peekDecorView();
             if (v != null && v.getWindowToken() != null) {

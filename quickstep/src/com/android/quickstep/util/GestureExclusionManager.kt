@@ -28,7 +28,10 @@ import androidx.annotation.VisibleForTesting
 import com.android.launcher3.util.Executors
 
 /** Wrapper over system gesture exclusion listener to optimize for multiple RPCs */
-class GestureExclusionManager(private val windowManager: IWindowManager) {
+class GestureExclusionManager(
+    private val windowManager: IWindowManager,
+    private val displayId: Int = DEFAULT_DISPLAY,
+) {
 
     private val listeners = mutableListOf<ExclusionListener>()
 
@@ -44,7 +47,7 @@ class GestureExclusionManager(private val windowManager: IWindowManager) {
                 exclusionRegion: Region?,
                 unrestrictedOrNull: Region?
             ) {
-                if (displayId != DEFAULT_DISPLAY) {
+                if (displayId != this@GestureExclusionManager.displayId) {
                     return
                 }
                 Executors.MAIN_EXECUTOR.execute {
@@ -66,7 +69,7 @@ class GestureExclusionManager(private val windowManager: IWindowManager) {
                 try {
                     windowManager.registerSystemGestureExclusionListener(
                         exclusionListener,
-                        DEFAULT_DISPLAY
+                        displayId
                     )
                 } catch (e: RemoteException) {
                     Log.e(TAG, "Failed to register gesture exclusion listener", e)
@@ -86,7 +89,7 @@ class GestureExclusionManager(private val windowManager: IWindowManager) {
                 try {
                     windowManager.unregisterSystemGestureExclusionListener(
                         exclusionListener,
-                        DEFAULT_DISPLAY
+                        displayId
                     )
                 } catch (e: RemoteException) {
                     Log.e(TAG, "Failed to unregister gesture exclusion listener", e)
