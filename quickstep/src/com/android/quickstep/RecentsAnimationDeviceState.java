@@ -18,6 +18,7 @@ package com.android.quickstep;
 import static android.app.ActivityTaskManager.INVALID_TASK_ID;
 import static android.app.WindowConfiguration.ACTIVITY_TYPE_UNDEFINED;
 import static android.app.WindowConfiguration.WINDOWING_MODE_PINNED;
+import static android.view.Display.DEFAULT_DISPLAY;
 
 import static com.android.launcher3.MotionEventsUtils.isTrackpadMotionEvent;
 import static com.android.launcher3.MotionEventsUtils.isTrackpadScroll;
@@ -61,6 +62,7 @@ import android.os.SystemProperties;
 import android.provider.Settings;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
+import android.view.WindowManagerGlobal;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -168,7 +170,9 @@ public class RecentsAnimationDeviceState implements ExclusionListener {
         mContext = context;
         mDisplayId = displayId;
         mDisplayController = displayController;
-        mExclusionManager = exclusionManager;
+        mExclusionManager = displayId == DEFAULT_DISPLAY ? exclusionManager
+                : new GestureExclusionManager(
+                        WindowManagerGlobal.getWindowManagerService(), displayId);
         mContextualSearchStateManager = contextualSearchStateManager;
         mRotationTouchHelper = rotationTouchHelper;
         mIsOneHandedModeSupported = SystemProperties.getBoolean(SUPPORT_ONE_HANDED_MODE, false);
