@@ -15,7 +15,6 @@
  */
 package com.android.launcher3.taskbar;
 
-import static android.view.Display.DEFAULT_DISPLAY;
 import static android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
 
 import static com.android.launcher3.EncryptionType.ENCRYPTED;
@@ -303,10 +302,6 @@ public class StashedHandleViewController implements TaskbarControllers.LoggableT
     }
 
     public void onNavigationBarLumaSamplingEnabled(int displayId, boolean enable) {
-        if (DEFAULT_DISPLAY != displayId) {
-            return;
-        }
-
         mIsLumaSamplingEnabled = enable;
         updateSamplingState();
     }

@@ -59,7 +59,9 @@ constructor(
 
     init {
         lifecycle.addCloseable(
-            overlayChangeHandler.addCallback { notifyConfigChange(Display.DEFAULT_DISPLAY) }
+            overlayChangeHandler.addCallback {
+                displayManager.displays.forEach { notifyConfigChange(it.displayId) }
+            }
         )
 
         // Initialize display listeners

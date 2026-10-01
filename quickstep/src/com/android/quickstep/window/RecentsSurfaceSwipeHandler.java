@@ -30,6 +30,7 @@ import static com.android.launcher3.GestureNavContract.EXTRA_ON_FINISH_CALLBACK;
 import static com.android.launcher3.GestureNavContract.EXTRA_REMOTE_CALLBACK;
 import static com.android.launcher3.anim.AnimatorListeners.forEndCallback;
 import static com.android.quickstep.OverviewComponentObserver.startHomeIntentSafely;
+import static com.android.quickstep.util.ActiveGestureLog.INTENT_EXTRA_LOG_TRACE_ID;
 
 import android.animation.Animator;
 import android.app.ActivityOptions;
@@ -257,7 +258,9 @@ public class RecentsSurfaceSwipeHandler extends AbsSwipeUpHandler<
             @Nullable IBinder launchCookie,
             @NonNull String reason) {
         ActivityOptions options = ActivityOptions.makeCustomAnimation(mContext, 0, 0);
-        Intent intent = new Intent(mGestureState.getHomeIntent());
+        // The trace id keeps SecondaryDisplayLauncher from hiding recents mid-animation
+        Intent intent = new Intent(mGestureState.getHomeIntent())
+                .putExtra(INTENT_EXTRA_LOG_TRACE_ID, mGestureState.getGestureId());
         if (gestureContractAnimationFactory != null) {
             TaskKey taskKey = null;
             if (targetTaskView != null) {
