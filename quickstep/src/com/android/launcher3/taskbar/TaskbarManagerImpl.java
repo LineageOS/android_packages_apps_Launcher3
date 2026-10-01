@@ -539,7 +539,7 @@ public class TaskbarManagerImpl {
 
         var isExternalDisplay = isExternalDisplay(displayId);
 
-        if (isExternalDisplay) {
+        if (displayId != mPrimaryDisplayId) {
             var wm = mBaseContext.getSystemService(WindowManager.class);
             if (wm == null) {
                 debugTaskbarManager("initPerDisplayResource: WindowManager is null!", displayId);
@@ -833,6 +833,11 @@ public class TaskbarManagerImpl {
      */
     private TaskbarUIController createTaskbarUIControllerForNonDefaultDisplay(int displayId) {
         debugTaskbarManager("createTaskbarUIControllerForNonDefaultDisplay", displayId);
+        if (!mUserUnlocked) {
+            // The home activity can't be resolved before the user is unlocked, which taskbars get
+            // recreated for
+            return new TaskbarUIController();
+        }
         if (enableEnforceMainThreadRecents()) {
             RecentsViewContainerInteractor interactor = mInteractorFactory.create(
                     displayId, /* container= */ null);
@@ -861,7 +866,7 @@ public class TaskbarManagerImpl {
             RecentsViewContainerInteractor interactor,
             int displayId) {
         debugTaskbarManager("createTaskbarUIControllerForRecentsViewContainer", displayId);
-        if (!isExternalDisplay(displayId)
+        if (displayId == mPrimaryDisplayId
                 && mActivityInteractor instanceof LauncherInteractor launcherInteractor) {
             // If 1P Launcher is default, always use LauncherTaskbarUIController, regardless of
             // whether the recents container is NexusLauncherActivity or RecentsSurfaceManager. This
@@ -972,7 +977,7 @@ public class TaskbarManagerImpl {
 
             // Non default displays should not use LauncherTaskbarUIController as they shouldn't
             // have access to the Launcher activity.
-            if (resource.isExternalDisplay()) {
+            if (displayId != mPrimaryDisplayId) {
                 setUiController(taskbar, createTaskbarUIControllerForNonDefaultDisplay(displayId));
             } else if (mRecentsViewContainerInteractor != null) {
                 setUiController(taskbar, createTaskbarUIControllerForRecentsViewContainerInteractor(
@@ -1376,8 +1381,14 @@ public class TaskbarManagerImpl {
     }
 
     private boolean isExternalDisplay(int displayId) {
-        return DesktopExperienceFlags.ENABLE_TASKBAR_CONNECTED_DISPLAYS.isTrue()
-                && (mPrimaryDisplayId != displayId);
+        if (!DesktopExperienceFlags.ENABLE_TASKBAR_CONNECTED_DISPLAYS.isTrue()
+                || mPrimaryDisplayId == displayId) {
+            return false;
+        }
+        // Built-in secondary displays (e.g. on dual screen devices) get the same taskbar as the
+        // primary display instead of the connected display one.
+        Display display = getDisplay(displayId);
+        return display == null || display.getType() != Display.TYPE_INTERNAL;
     }
 
     private int getFocusedDisplayId() {

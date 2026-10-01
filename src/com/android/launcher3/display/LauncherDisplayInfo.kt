@@ -23,7 +23,6 @@ import android.util.ArrayMap
 import android.util.ArraySet
 import android.util.DisplayMetrics
 import android.util.Log
-import android.view.Display
 import android.view.DisplayCutout
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.InvariantDeviceProfile.DeviceType
@@ -82,6 +81,7 @@ constructor(
 
     // Get Device Form Factor state from WindowManagerProxy
     val isDesktopFormFactor: Boolean = wmProxy.isDesktopFormFactor(context)
+    private val mIsExternalDisplay: Boolean = wmProxy.isExternalDisplay(context)
 
     /**
      * Returns whether the taskbar should be pinned, and showing desktop tasks, because the display
@@ -148,7 +148,7 @@ constructor(
     fun isLargeScreen(bounds: WindowBounds): Boolean =
         isDesktopFormFactor ||
             smallestSizeDp(bounds) >= WindowManagerProxy.MIN_TABLET_WIDTH ||
-            context.display.displayId != Display.DEFAULT_DISPLAY
+            mIsExternalDisplay
 
     /** Returns smallest size in dp for given bounds. */
     fun smallestSizeDp(bounds: WindowBounds): Float =

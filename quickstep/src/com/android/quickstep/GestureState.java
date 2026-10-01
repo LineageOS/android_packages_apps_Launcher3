@@ -37,8 +37,10 @@ import static com.android.quickstep.util.DesksUtils.isDesktopWallpaperTask;
 
 import android.content.ComponentName;
 import android.content.Intent;
+import android.hardware.display.DisplayManagerGlobal;
 import android.os.SystemClock;
 import android.view.Display;
+import android.view.DisplayInfo;
 import android.view.MotionEvent;
 import android.view.RemoteAnimationTarget;
 import android.window.TransitionInfo;
@@ -302,7 +304,12 @@ public class GestureState implements RecentsAnimationCallbacks.RecentsAnimationL
 
     public static boolean displaySupportsHomeGesture(int displayId) {
         // The reject home transition runs if home is invoked on a display which lacks a home.
-        return displayId == DEFAULT_DISPLAY;
+        if (displayId == DEFAULT_DISPLAY) {
+            return true;
+        }
+        // Built-in secondary displays (e.g. on dual screen devices) have a home of their own.
+        DisplayInfo displayInfo = DisplayManagerGlobal.getInstance().getDisplayInfo(displayId);
+        return displayInfo != null && displayInfo.type == Display.TYPE_INTERNAL;
     }
 
     /**
