@@ -125,6 +125,32 @@ object WorkspaceProfileNonResponsiveFactory {
         }
     }
 
+    fun hideWorkspaceLabelsIfRequested(
+        isLabelHidden: Boolean,
+        workspaceProfile: WorkspaceProfile,
+        inv: InvariantDeviceProfile,
+    ): WorkspaceProfile {
+        if (!isLabelHidden || !com.android.systemui.shared.Flags.workspaceItemsLabelHidden()) {
+            return workspaceProfile
+        }
+        if (workspaceProfile.isItemsLabelHidden) return workspaceProfile
+
+        val cellHeightPx = getIconSizeWithOverlap(workspaceProfile.iconSizePx)
+
+        return workspaceProfile.copy(
+            iconTextSizePx = 0,
+            iconDrawablePaddingPx = 0,
+            cellHeightPx = cellHeightPx,
+            maxIconTextLineCount = 0,
+            isItemsLabelHidden = true,
+            cellLayoutHeightSpecification =
+                ((cellHeightPx * inv.numRows) +
+                    (workspaceProfile.cellLayoutBorderSpacePx.y * (inv.numRows - 1)) +
+                    workspaceProfile.cellLayoutPaddingPx.top +
+                    workspaceProfile.cellLayoutPaddingPx.bottom),
+        )
+    }
+
     fun hideWorkspaceLabelsIfNotEnoughSpace(
         isVerticalLayout: Boolean,
         workspaceProfile: WorkspaceProfile,
@@ -587,6 +613,13 @@ object WorkspaceProfileNonResponsiveFactory {
                         scale = scale,
                     )
                     .let { hideWorkspaceLabelsIfNotEnoughSpace(isVerticalLayout, it, inv) }
+                    .let {
+                        hideWorkspaceLabelsIfRequested(
+                            deviceProperties.deviceConfiguration.isWorkspaceItemsLabelHidden,
+                            it,
+                            inv,
+                        )
+                    }
         }
     }
 
