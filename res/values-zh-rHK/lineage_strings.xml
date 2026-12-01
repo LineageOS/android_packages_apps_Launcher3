@@ -14,5 +14,10 @@
      limitations under the License.
 -->
 <resources>
+    <string name="pref_suggestions_title">建議</string>
     <string name="pref_show_hotseat_qsb_summary">在主畫面底部</string>
+    <string name="trust_apps_auth_manager">解鎖以管理已隱藏和受保護的應用程式</string>
+    <string name="trust_apps_loading">正在載入\u2026</string>
+    <string name="trust_apps_no_lock_error">請設定安全鎖定畫面以限制應用程式存取</string>
+    <string name="trust_apps_info_hidden">已隱藏的應用程式及其小工具會從應用程式清單隱藏</string>
 </resources>
