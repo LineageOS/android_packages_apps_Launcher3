@@ -328,10 +328,19 @@ public class GridCustomizationsProxy implements ProxyProvider {
                 return UPDATE_SETTING_SUCCESS;
             }
             case SET_WORKSPACE_ITEMS_LABEL_HIDDEN: {
-                mPrefs.put(
-                        LauncherPrefs.WORKSPACE_ITEMS_LABEL_HIDDEN,
-                        values.getAsBoolean(BOOLEAN_VALUE)
-                );
+                boolean newValue = values.getAsBoolean(BOOLEAN_VALUE);
+                boolean oldValue = mPrefs.get(LauncherPrefs.WORKSPACE_ITEMS_LABEL_HIDDEN);
+                mPrefs.put(LauncherPrefs.WORKSPACE_ITEMS_LABEL_HIDDEN, newValue);
+                if (newValue != oldValue) {
+                    LauncherModel launcherModel =
+                            LauncherAppState.getInstance(mContext).getModel();
+                    try {
+                        launcherModel.reloadIfActive("KEY_LABEL_HIDDEN")
+                                .toCompletableFuture().get();
+                    } catch (ExecutionException | InterruptedException e) {
+                        Log.e(TAG, "Fail to load model", e);
+                    }
+                }
                 return UPDATE_SETTING_SUCCESS;
             }
             default:
