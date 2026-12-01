@@ -31,6 +31,8 @@
     <string name="settings_edit_widgets_error">Det går ikkje an å leggja til miniprogram på startskjermen</string>
     <string name="desktop_show_labels">Vis ikonnamn på skrivebordet</string>
     <string name="drawer_show_labels">Vis ikonnamn i app-skuffa</string>
+    <string name="pref_show_hotseat_qsb_title">Vis søkjelinje</string>
+    <string name="pref_show_hotseat_qsb_summary">Nedst på startskjermen</string>
     <string name="drawer_open_keyboard_title">Sveip for å søkja</string>
     <string name="drawer_open_keyboard_summary">Opna tastaturet når app-skuffa vert synleg</string>
     <string name="title_show_google_app">Vis Google-appen</string>
