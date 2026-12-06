@@ -40,7 +40,7 @@ class LauncherIcons
 internal constructor(
     @ApplicationContext context: Context,
     idp: InvariantDeviceProfile,
-    themeManager: ThemeManager,
+    private val themeManager: ThemeManager,
     private var userCache: UserCache,
     @Assisted private val pool: ConcurrentLinkedQueue<LauncherIcons>,
 ) :
@@ -58,6 +58,9 @@ internal constructor(
         clear()
         pool.add(this)
     }
+
+    // Icon packs draw their icons in the shape they intend them to have
+    override fun shouldWrapNonAdaptiveIcons(): Boolean = !themeManager.isIconPackApplied
 
     override fun getUserInfo(user: UserHandle): UserIconInfo {
         return userCache.getUserInfo(user)

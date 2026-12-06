@@ -18,10 +18,12 @@ package com.android.launcher3.graphics
 
 import android.content.Context
 import android.content.res.Resources
+import android.provider.Settings
 import androidx.annotation.AnyThread
 import com.android.launcher3.LauncherPrefChangeListener
 import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.LauncherPrefs.Companion.backedUpItem
+import com.android.launcher3.LauncherPrefs.Companion.nonRestorableItem
 import com.android.launcher3.R
 import com.android.launcher3.concurrent.annotations.Ui
 import com.android.launcher3.dagger.ApplicationContext
@@ -35,6 +37,7 @@ import com.android.launcher3.graphics.theme.ThemePreference
 import com.android.launcher3.graphics.theme.ThemePreference.Companion.MONO_THEME_VALUE
 import com.android.launcher3.icons.DotRenderer.IconShapeInfo
 import com.android.launcher3.icons.GraphicsUtils.generateIconShape
+import com.android.launcher3.icons.IconChangeTracker
 import com.android.launcher3.icons.IconShape
 import com.android.launcher3.icons.IconThemeController
 import com.android.launcher3.shapes.IconShapeModel.Companion.DEFAULT_ICON_RADIUS
@@ -48,6 +51,8 @@ import com.android.launcher3.util.SafeCloseable
 import java.util.concurrent.CopyOnWriteArrayList
 import javax.inject.Inject
 import javax.inject.Named
+import org.json.JSONException
+import org.json.JSONObject
 
 /** Centralized class for managing Launcher icon theming */
 @LauncherAppSingleton
@@ -61,6 +66,7 @@ constructor(
     private val iconThemeFactories: Map<String, @JvmSuppressWildcards IconThemeFactory>,
     @Ui mainExecutor: LooperExecutor,
     overlayChangeHandler: OverlayChangeHandler,
+    iconChangeTracker: IconChangeTracker,
     lifecycle: DaggerSingletonTracker,
 ) {
 
@@ -83,6 +89,10 @@ constructor(
     val isIconThemeEnabled
         get() = themeController != null
 
+    /** Whether the app icons are themed by an icon pack */
+    val isIconPackApplied
+        get() = iconState.iconPack != null
+
     val iconShape
         get() = iconState.iconShape
 
@@ -99,14 +109,19 @@ constructor(
 
     init {
         lifecycle.addCloseable(overlayChangeHandler.addCallback { verifyIconState() })
+        // The icons of an icon pack arrive as overlays of the apps
+        lifecycle.addCloseable(iconChangeTracker.changes.forEach(mainExecutor) { verifyIconState() })
 
         val prefListener = LauncherPrefChangeListener {
-            if (it == PREF_ICON_SHAPE.sharedPrefKey) verifyIconState()
+            if (
+                it == PREF_ICON_SHAPE.sharedPrefKey || it == PREF_ICON_PACK_PREVIEW.sharedPrefKey
+            )
+                verifyIconState()
         }
-        prefs.addListener(prefListener, PREF_ICON_SHAPE)
+        prefs.addListener(prefListener, PREF_ICON_SHAPE, PREF_ICON_PACK_PREVIEW)
         lifecycle.addCloseable(themePreference.forEach(mainExecutor) { verifyIconState() })
         lifecycle.addCloseable {
-            prefs.removeListener(prefListener, PREF_ICON_SHAPE)
+            prefs.removeListener(prefListener, PREF_ICON_SHAPE, PREF_ICON_PACK_PREVIEW)
             iconState.closeController()
         }
     }
@@ -116,7 +131,10 @@ constructor(
         val oldState = iconState
         if (newState == oldState) return
         val hasThemedChanged =
-            newState.themeCode != oldState.themeCode || newState.isCircle != oldState.isCircle
+            newState.themeCode != oldState.themeCode ||
+                newState.isCircle != oldState.isCircle ||
+                newState.iconPack != oldState.iconPack ||
+                newState.isIconPackPreview != oldState.isIconPackPreview
         iconState = newState
         if (hasThemedChanged) {
             // trigger listeners only for theme change, not shape change
@@ -194,6 +212,12 @@ constructor(
 
         return IconState(
             iconMask = iconMask,
+            iconPack =
+                prefs.get(PREF_ICON_PACK_PREVIEW).let { preview ->
+                    if (preview.isEmpty()) getAppliedIconPack()
+                    else preview.takeIf { it != ICON_PACK_PREVIEW_DEFAULT }
+                },
+            isIconPackPreview = prefs.get(PREF_ICON_PACK_PREVIEW).isNotEmpty(),
             folderRadius = folderRadius,
             themeController = iconControllerFactory,
             iconShape = iconShape,
@@ -204,8 +228,22 @@ constructor(
         )
     }
 
+    /** @return the icon pack the overlay manager applies to app icons, if any */
+    private fun getAppliedIconPack(): String? =
+        try {
+            Settings.Secure.getString(context.contentResolver, THEME_CUSTOMIZATION_SETTING)
+                ?.let { JSONObject(it).optString(ICON_PACK_CATEGORY) }
+                ?.takeIf { it.isNotEmpty() }
+        } catch (e: JSONException) {
+            null
+        }
+
     data class IconState(
         val iconMask: String,
+        /* Icons of an icon pack are not adaptive and keep their own shape */
+        val iconPack: String? = null,
+        /* Whether the preview of the theme picker draws the icons of [iconPack] itself */
+        val isIconPackPreview: Boolean = false,
         val folderRadius: Float,
         val themeController: IconThemeController?,
         val themeCode: String,
@@ -217,6 +255,14 @@ constructor(
         val fileShape: ShapeDelegate,
     ) {
         val iconShapeInfo = IconShapeInfo.fromPath(iconShape.getPath(), DEFAULT_PATH_SIZE_INT)
+
+        /** Identifies the theme in the icon cache, icons are drawn differently with an icon pack */
+        val iconCacheCode =
+            when {
+                isIconPackPreview -> "$themeCode;icon-pack-preview=$iconPack"
+                iconPack != null -> "$themeCode;icon-pack=$iconPack"
+                else -> themeCode
+            }
     }
 
     private fun IconState.closeController() {
@@ -234,6 +280,10 @@ constructor(
 
         @JvmField val INSTANCE = DaggerSingletonObject(LauncherAppComponent::getThemeManager)
         @JvmField val PREF_ICON_SHAPE = backedUpItem("icon_shape_model", "")
+        /** Icon pack previewed by the theme picker, only set in the preferences of a preview */
+        @JvmField val PREF_ICON_PACK_PREVIEW = nonRestorableItem("icon_pack_preview", "")
+        /** Value of [PREF_ICON_PACK_PREVIEW] previewing the apps' own icons */
+        const val ICON_PACK_PREVIEW_DEFAULT = "default"
 
         @JvmField val DEFAULT_SHAPE_DELEGATE = pickBestShape(shapeStr = "")
 
@@ -244,5 +294,9 @@ constructor(
             generateIconShape(size, getPath(size.toFloat()))
 
         const val ICON_FACTORY_DAGGER_KEY = "ICON_FACTORIES"
+
+        // Settings.Secure.THEME_CUSTOMIZATION_OVERLAY_PACKAGES and the icon pack within it
+        private const val THEME_CUSTOMIZATION_SETTING = "theme_customization_overlay_packages"
+        private const val ICON_PACK_CATEGORY = "android.theme.customization.app_icon_pack"
     }
 }

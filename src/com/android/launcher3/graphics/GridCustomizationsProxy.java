@@ -16,6 +16,7 @@
 package com.android.launcher3.graphics;
 
 import static com.android.launcher3.BuildConfig.IS_DEBUG_DEVICE;
+import static com.android.launcher3.graphics.ThemeManager.PREF_ICON_PACK_PREVIEW;
 import static com.android.launcher3.graphics.ThemeManager.PREF_ICON_SHAPE;
 import static com.android.launcher3.graphics.theme.ThemePreference.MONO_THEME_VALUE;
 import static com.android.launcher3.preview.PreviewSurfaceRenderer.KEY_BITMAP_GENERATION_DELAY_MS;
@@ -122,6 +123,9 @@ public class GridCustomizationsProxy implements ProxyProvider {
     // default_grid is for setting grid and shape to system settings
     public static final String KEY_DEFAULT_GRID = "/default_grid";
     public static final String SET_SHAPE = "/shape";
+    // Previews an icon pack, only sent to previews
+    private static final String SET_ICON_PACK_PREVIEW = "/icon_pack_preview";
+    private static final String KEY_ICON_PACK = "icon_pack";
 
     private static final String METHOD_GET_PREVIEW = "get_preview";
     public static final String METHOD_GET_PREVIEW_BITMAP = "get_preview_bitmap";
@@ -317,6 +321,10 @@ public class GridCustomizationsProxy implements ProxyProvider {
             case SET_SHAPE:
                 mPrefs.put(PREF_ICON_SHAPE,
                         requireNonNullElse(values.getAsString(KEY_SHAPE_KEY), ""));
+                return UPDATE_SETTING_SUCCESS;
+            case SET_ICON_PACK_PREVIEW:
+                mPrefs.put(PREF_ICON_PACK_PREVIEW,
+                        requireNonNullElse(values.getAsString(KEY_ICON_PACK), ""));
                 return UPDATE_SETTING_SUCCESS;
             case ICON_THEMED:
             case SET_ICON_THEMED: {

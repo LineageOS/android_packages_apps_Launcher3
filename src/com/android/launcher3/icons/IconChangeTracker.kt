@@ -36,6 +36,7 @@ import com.android.launcher3.util.MutableListenableStream
 import com.android.launcher3.util.PackageUserKey
 import com.android.launcher3.util.SimpleBroadcastReceiver
 import com.android.launcher3.util.SimpleBroadcastReceiver.Companion.actionsFilter
+import com.android.launcher3.util.SimpleBroadcastReceiver.Companion.packageFilter
 import javax.inject.Inject
 
 /** Class to track changes to an app icon */
@@ -64,6 +65,14 @@ constructor(
             )
             lifecycleTracker.addCloseable(receiver)
         }
+
+        // Icon packs replace app icons through overlays, which change outside of package events
+        val overlayReceiver =
+            SimpleBroadcastReceiver(context = context, executor = executor) { intent ->
+                intent.data?.schemeSpecificPart?.let { notifyIconChanged(it, myUserHandle()) }
+            }
+        overlayReceiver.register(packageFilter(null, ACTION_OVERLAY_CHANGED))
+        lifecycleTracker.addCloseable(overlayReceiver)
     }
 
     private fun handleIntent(intent: Intent) {
@@ -89,6 +98,8 @@ constructor(
     }
 
     companion object {
+        private const val ACTION_OVERLAY_CHANGED = "android.intent.action.OVERLAY_CHANGED"
+
         private fun Context.parseComponentOrNull(resId: Int): ComponentName? {
             val cn = getString(resId)
             return if (TextUtils.isEmpty(cn)) null else ComponentName.unflattenFromString(cn)

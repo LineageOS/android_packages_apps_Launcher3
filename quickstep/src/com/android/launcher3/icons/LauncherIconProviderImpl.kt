@@ -16,13 +16,17 @@
 
 package com.android.launcher3.icons
 
+import android.content.ComponentName
 import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageItemInfo
 import android.content.res.Resources.NotFoundException
 import android.graphics.drawable.AdaptiveIconDrawable
+import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
+import android.util.DisplayMetrics
 import android.util.Log
+import com.android.internal.content.om.IconPackHelper
 import com.android.launcher3.LauncherModel
 import com.android.launcher3.dagger.ApplicationContext
 import com.android.launcher3.dagger.LauncherAppSingleton
@@ -42,6 +46,8 @@ import javax.inject.Provider
 
 /** Extension of LauncherIconProvider with system APIs and plugin support */
 private const val TAG = "LauncherIconProviderImpl"
+// Size icon pack icons are drawn at, scaled down by the icon factory as needed
+private const val ICON_PACK_PREVIEW_SIZE_DP = 48
 
 @LauncherAppSingleton
 class LauncherIconProviderImpl
@@ -63,6 +69,8 @@ constructor(
 
     private var processor: IconProcessorPlugin? = null
 
+    private var iconPackPreview: IconPackHelper? = null
+
     override fun getApplicationInfoHash(appInfo: ApplicationInfo) =
         mSystemState.withAdditionalValues(
             (appInfo.sourceDir?.hashCode() ?: 0).toString(),
@@ -70,6 +78,42 @@ constructor(
         )
 
     override fun loadPackageIcon(
+        info: PackageItemInfo,
+        appInfo: ApplicationInfo,
+        density: Int,
+    ): Drawable? {
+        val state = mThemeManager.iconState
+        if (!state.isIconPackPreview) return loadOwnPackageIcon(info, appInfo, density)
+
+        // Preview the icon pack on the apps' own icons, without the icon pack applied to them
+        val ownAppInfo =
+            ApplicationInfo(appInfo).apply {
+                overlayPaths = null
+                resourceDirs = null
+            }
+        val icon = loadOwnPackageIcon(info, ownAppInfo, density) ?: return null
+        val iconPack = state.iconPack ?: return icon
+        return try {
+            getIconPackPreview(iconPack)
+                .createIcon(
+                    ComponentName(info.packageName, info.name ?: ""),
+                    icon,
+                    ICON_PACK_PREVIEW_SIZE_DP * density / DisplayMetrics.DENSITY_DEFAULT,
+                    density,
+                )
+                ?.let { BitmapDrawable(mContext.resources, it) } ?: icon
+        } catch (e: Exception) {
+            Log.w(TAG, "Unable to preview icon pack $iconPack", e)
+            icon
+        }
+    }
+
+    @Synchronized
+    private fun getIconPackPreview(iconPack: String): IconPackHelper =
+        iconPackPreview?.takeIf { it.packageName == iconPack }
+            ?: IconPackHelper(mContext, iconPack).also { iconPackPreview = it }
+
+    private fun loadOwnPackageIcon(
         info: PackageItemInfo,
         appInfo: ApplicationInfo,
         density: Int,
