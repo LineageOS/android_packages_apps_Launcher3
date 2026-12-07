@@ -94,6 +94,32 @@
     </grid-option>
 
     <grid-option
+        launcher:name="3_by_6"
+        launcher:numRows="6"
+        launcher:numColumns="3"
+        launcher:numAllAppsColumns="4"
+        launcher:numFolderRows="2"
+        launcher:numFolderColumns="3"
+        launcher:numHotseatIcons="3"
+        launcher:dbFile="launcher_3_by_6.db"
+        launcher:defaultLayoutId="@xml/default_workspace_3x6"
+        launcher:deviceCategory="phone" >
+
+        <display-option
+            launcher:name="Narrow Tall"
+            launcher:minWidthDps="320"
+            launcher:minHeightDps="800"
+            launcher:iconImageSize="64"
+            launcher:iconTextSize="14.0"
+            launcher:allAppsIconSize="56"
+            launcher:allAppsIconTextSize="13.0"
+            launcher:allAppsBorderSpace="12"
+            launcher:allAppsCellHeight="96"
+            launcher:canBeDefault="true" />
+
+    </grid-option>
+
+    <grid-option
         launcher:name="4_by_5"
         launcher:numRows="5"
         launcher:numColumns="4"
