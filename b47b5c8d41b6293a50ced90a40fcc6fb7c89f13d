@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0e07d02_5fae008a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4550
+      },
+      "writtenOn": "2026-12-12T00:21:18Z",
+      "side": 1,
+      "message": "Non responsive is gone in 17 QPR2, so upstreaming doesn\u0027t make sense anymore.",
+      "revId": "b47b5c8d41b6293a50ced90a40fcc6fb7c89f13d",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
