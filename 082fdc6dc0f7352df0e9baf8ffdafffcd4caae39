@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "986ff098_cc2516e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13648
+      },
+      "writtenOn": "2026-12-14T18:55:52Z",
+      "side": 1,
+      "message": "Squash into https://review.lineageos.org/c/LineageOS/android_packages_apps_Launcher3/+/520290/",
+      "revId": "082fdc6dc0f7352df0e9baf8ffdafffcd4caae39",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
