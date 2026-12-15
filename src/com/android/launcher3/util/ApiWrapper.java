@@ -31,6 +31,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Process;
 import android.os.UserHandle;
+import android.view.Display;
 import android.view.DragAndDropPermissions;
 import android.view.DragEvent;
 import android.view.SurfaceControlViewHost;
@@ -207,6 +208,11 @@ public class ApiWrapper {
     /** Returns the authority of the external storage provider. */
     public @Nullable String getExternalStorageProviderAuthority() {
         return null;
+    }
+
+    /** Returns whether the display is a built-in one. */
+    public boolean isInternalDisplay(@Nullable Display display) {
+        return false;
     }
 
     private static class NoopDrawable extends ColorDrawable {
