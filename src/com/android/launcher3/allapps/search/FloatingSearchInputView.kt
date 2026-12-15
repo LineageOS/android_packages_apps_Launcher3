@@ -148,6 +148,10 @@ constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
         return inputView
     }
 
+    open override fun focusSearchField() {
+        searchBarController.focusSearchField()
+    }
+
     open override fun resetSearch() {
         if (!isInitialized) return
         searchBarController.reset()
