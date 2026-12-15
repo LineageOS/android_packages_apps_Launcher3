@@ -590,6 +590,21 @@ object WorkspaceProfileNonResponsiveFactory {
                     .let { hideWorkspaceLabelsIfNotEnoughSpace(isVerticalLayout, it, inv) }
         }.let {
             it.copy(widgetPadding = calculateWidgetPadding(it.cellLayoutBorderSpacePx, metrics))
+        }.let {
+            if (
+                deviceProperties.deviceConfiguration.isWorkspaceItemsLabelHidden &&
+                    com.android.systemui.shared.Flags.workspaceItemsLabelHidden()
+            ) {
+                // Same as the responsive grid, keep the cell size and drop the label
+                it.copy(
+                    iconTextSizePx = 0,
+                    iconDrawablePaddingPx = 0,
+                    maxIconTextLineCount = 0,
+                    isItemsLabelHidden = true,
+                )
+            } else {
+                it
+            }
         }
     }
 
