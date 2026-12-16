@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a49580_4e088d04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4550
+      },
+      "writtenOn": "2026-12-16T20:03:23Z",
+      "side": 1,
+      "message": "Please make sure no unrelated changes are present in commits, it\u0027s unnecessary noise and conflicts.",
+      "revId": "5b00781f9a36e2f4856e24a6ac83c4bc030b154c",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "099342fb_8c5281cf",
+        "filename": "res/xml/device_profiles.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 4550
+      },
+      "writtenOn": "2026-12-16T20:03:23Z",
+      "side": 1,
+      "message": "Unrelated change",
+      "revId": "5b00781f9a36e2f4856e24a6ac83c4bc030b154c",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
