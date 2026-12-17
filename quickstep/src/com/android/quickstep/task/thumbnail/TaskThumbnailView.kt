@@ -206,9 +206,12 @@ class TaskThumbnailView : FrameLayout, ViewPool.Reusable {
     }
 
     private fun drawSnapshot(snapshot: Snapshot) {
-        // Always draw the background since the snapshots might be translucent or partially empty
-        // E.g. reparented tasks from drag-to-dismiss split screen.
-        drawBackground(snapshot.backgroundColor)
+        // Only draw the task background color for translucent snapshots. Opaque snapshots already
+        // have transparent rounded corners; drawing the task background behind them bleeds through
+        // the anti-aliased corners and leaves a light fringe along this ViewGroup's rounded clip.
+        if (snapshot.isTranslucent) {
+            drawBackground(snapshot.backgroundColor)
+        }
         thumbnailView.setImageBitmap(snapshot.bitmap)
         thumbnailView.isInvisible = false
     }

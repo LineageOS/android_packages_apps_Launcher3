@@ -99,6 +99,7 @@ object TaskUiStateMapper {
                         taskData.thumbnailData.thumbnail!!,
                         taskData.thumbnailData.rotation,
                         taskData.backgroundColor,
+                        taskData.thumbnailData.isTranslucent,
                     ),
                     taskData.icon,
                 )

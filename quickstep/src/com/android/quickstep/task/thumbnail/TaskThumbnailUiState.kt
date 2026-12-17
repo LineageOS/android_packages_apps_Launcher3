@@ -37,5 +37,6 @@ sealed class TaskThumbnailUiState {
         val bitmap: Bitmap,
         @Surface.Rotation val thumbnailRotation: Int,
         @ColorInt val backgroundColor: Int,
+        val isTranslucent: Boolean = false,
     )
 }
