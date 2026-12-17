@@ -92,6 +92,7 @@ class TaskThumbnailViewScreenshotTest(emulationSpec: DeviceEmulationSpec) :
                             createBitmap(VIEW_ENV_WIDTH, VIEW_ENV_HEIGHT),
                             ROTATION_0,
                             Color.DKGRAY,
+                            isTranslucent = true,
                         ),
                         null,
                     )
@@ -114,6 +115,7 @@ class TaskThumbnailViewScreenshotTest(emulationSpec: DeviceEmulationSpec) :
                             ),
                             ROTATION_0,
                             Color.DKGRAY,
+                            isTranslucent = true,
                         ),
                         null,
                     )
@@ -133,6 +135,7 @@ class TaskThumbnailViewScreenshotTest(emulationSpec: DeviceEmulationSpec) :
                             createBitmap(VIEW_ENV_WIDTH, VIEW_ENV_HEIGHT),
                             ROTATION_0,
                             Color.DKGRAY,
+                            isTranslucent = true,
                         ),
                         BitmapDrawable(activity.resources, createSplash()),
                     )
@@ -156,6 +159,7 @@ class TaskThumbnailViewScreenshotTest(emulationSpec: DeviceEmulationSpec) :
                             ),
                             ROTATION_0,
                             Color.DKGRAY,
+                            isTranslucent = true,
                         ),
                         BitmapDrawable(activity.resources, createSplash()),
                     )
