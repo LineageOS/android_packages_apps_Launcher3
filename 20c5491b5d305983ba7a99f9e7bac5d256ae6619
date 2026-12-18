@@ -34,6 +34,24 @@
       "parentUuid": "7402d828_18061836",
       "revId": "20c5491b5d305983ba7a99f9e7bac5d256ae6619",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dadd33d_3f8f7e03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13648
+      },
+      "writtenOn": "2026-12-18T22:23:32Z",
+      "side": 1,
+      "message": "Addressed in https://review.lineageos.org/c/LineageOS/android_packages_apps_Launcher3/+/522798/",
+      "parentUuid": "072bb259_8e672721",
+      "revId": "20c5491b5d305983ba7a99f9e7bac5d256ae6619",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
