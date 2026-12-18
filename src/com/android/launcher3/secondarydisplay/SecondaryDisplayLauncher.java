@@ -131,8 +131,21 @@ public class SecondaryDisplayLauncher extends BaseActivity implements BgDataMode
 
         var dp = InvariantDeviceProfile.INSTANCE.get(this)
                 .createDeviceProfileForSecondaryDisplay(this);
-        mDeviceProfile = copyAllAppsProfile(
-                dp, AllAppsProfile.Factory.autoResizeAllAppsCells(dp.getAllAppsProfile()));
+        var allAppsProfile = AllAppsProfile.Factory.autoResizeAllAppsCells(dp.getAllAppsProfile());
+        if (mOnlyAppDrawer) {
+            // The apps view spans the whole display, don't center it like on large screens
+            Rect padding = new Rect(allAppsProfile.getPadding());
+            padding.left = padding.right = 0;
+            allAppsProfile = allAppsProfile.copy(allAppsProfile.getBorderSpacePx(),
+                    allAppsProfile.getCellHeightPx(), allAppsProfile.getIconSizePx(),
+                    allAppsProfile.getIconTextSizePx(), allAppsProfile.getIconDrawablePaddingPx(),
+                    allAppsProfile.getMaxAllAppsTextLineCount(), allAppsProfile.getCellWidthPx(),
+                    allAppsProfile.getOpenDuration(), allAppsProfile.getCloseDuration(),
+                    /* leftRightMargin= */ 0, padding,
+                    allAppsProfile.getShiftRange(), allAppsProfile.getNumShownAllAppsColumns(),
+                    allAppsProfile.getNumShownThumbnailColumns());
+        }
+        mDeviceProfile = copyAllAppsProfile(dp, allAppsProfile);
 
         setContentView(R.layout.secondary_launcher);
         mDragLayer = findViewById(R.id.drag_layer);
