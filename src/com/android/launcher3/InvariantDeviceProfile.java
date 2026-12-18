@@ -273,6 +273,14 @@ public class InvariantDeviceProfile {
         mThemeManager = themeManager;
         mMainExecutor = mainExecutor;
 
+        // The desktop labels toggle predates the picker one, so it wins if they disagree
+        if (com.android.systemui.shared.Flags.workspaceItemsLabelHidden()) {
+            boolean showDesktopLabels = prefs.get(SHOW_DESKTOP_LABELS);
+            if (prefs.get(WORKSPACE_ITEMS_LABEL_HIDDEN) == showDesktopLabels) {
+                prefs.put(WORKSPACE_ITEMS_LABEL_HIDDEN, !showDesktopLabels);
+            }
+        }
+
         String gridName = prefs.get(GRID_NAME);
         maybeDefaultToFixedLandscape(context, gridName);
         initGrid(gridName);
@@ -305,7 +313,19 @@ public class InvariantDeviceProfile {
                 onConfigChanged();
             } else if (WORKSPACE_ITEMS_LABEL_HIDDEN.getSharedPrefKey().equals(key)
                     && com.android.systemui.shared.Flags.workspaceItemsLabelHidden()) {
-                onConfigChanged();
+                // Keep the desktop labels toggle in sync, its change reloads the config
+                boolean hidden = prefs.get(WORKSPACE_ITEMS_LABEL_HIDDEN);
+                if (prefs.get(SHOW_DESKTOP_LABELS) == hidden) {
+                    prefs.put(SHOW_DESKTOP_LABELS, !hidden);
+                } else {
+                    onConfigChanged();
+                }
+            } else if (SHOW_DESKTOP_LABELS.getSharedPrefKey().equals(key)
+                    && com.android.systemui.shared.Flags.workspaceItemsLabelHidden()
+                    && prefs.get(WORKSPACE_ITEMS_LABEL_HIDDEN)
+                            == prefs.get(SHOW_DESKTOP_LABELS)) {
+                // Keep the picker toggle in sync, its change reloads the config
+                prefs.put(WORKSPACE_ITEMS_LABEL_HIDDEN, !prefs.get(SHOW_DESKTOP_LABELS));
             } else if (ALLAPPS_THEMED_ICONS.getSharedPrefKey().equals(key) ||
                     DRAWER_OPEN_KEYBOARD.getSharedPrefKey().equals(key) ||
                     SHOW_DESKTOP_LABELS.getSharedPrefKey().equals(key) ||
