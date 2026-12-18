@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7402d828_18061836",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13648
+      },
+      "writtenOn": "2026-12-18T22:04:18Z",
+      "side": 1,
+      "message": "While it resolves the mentioned issue, it doesn\u0027t sync with Launcher\u0027s \"Home Settings / Show icon labels in drawer\".",
+      "revId": "20c5491b5d305983ba7a99f9e7bac5d256ae6619",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
