@@ -16,6 +16,23 @@
       "message": "... why would any device default to that? What are your dimensions and dpi?",
       "revId": "f2c75cdc05525b4b97bc268a02550eeacc5efd0a",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b26c00cf_665220df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28798
+      },
+      "writtenOn": "2026-12-18T16:45:23Z",
+      "side": 1,
+      "message": "1080*2400, 440",
+      "revId": "f2c75cdc05525b4b97bc268a02550eeacc5efd0a",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
