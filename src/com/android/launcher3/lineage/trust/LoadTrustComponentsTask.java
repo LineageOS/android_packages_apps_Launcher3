@@ -20,7 +20,6 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.drawable.Drawable;
 import android.os.AsyncTask;
-import android.os.Build;
 
 import androidx.annotation.NonNull;
 
@@ -89,9 +88,7 @@ public class LoadTrustComponentsTask extends AsyncTask<Void, Integer, List<Trust
             }
         }
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            Collections.sort(list, (a, b) -> a.getLabel().compareTo(b.getLabel()));
-        }
+        Collections.sort(list, (a, b) -> a.getLabel().compareTo(b.getLabel()));
 
         return list;
     }
