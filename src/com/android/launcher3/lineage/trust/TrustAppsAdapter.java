@@ -106,7 +106,7 @@ class TrustAppsAdapter extends RecyclerView.Adapter<TrustAppsAdapter.ViewHolder>
                         R.drawable.avd_hidden_lock : R.drawable.avd_hidden_unlock);
                 AnimatedVectorDrawable avd = (AnimatedVectorDrawable) mHiddenView.getDrawable();
 
-                int position = getAdapterPosition();
+                int position = getBindingAdapterPosition();
                 avd.registerAnimationCallback(new Animatable2.AnimationCallback() {
                     @Override
                     public void onAnimationEnd(Drawable drawable) {
@@ -123,7 +123,7 @@ class TrustAppsAdapter extends RecyclerView.Adapter<TrustAppsAdapter.ViewHolder>
                         R.drawable.avd_protected_lock : R.drawable.avd_protected_unlock);
                 AnimatedVectorDrawable avd = (AnimatedVectorDrawable) mProtectedView.getDrawable();
 
-                int position = getAdapterPosition();
+                int position = getBindingAdapterPosition();
                 avd.registerAnimationCallback(new Animatable2.AnimationCallback() {
                     @Override
                     public void onAnimationEnd(Drawable drawable) {
