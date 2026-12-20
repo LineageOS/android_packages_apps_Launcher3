@@ -26,9 +26,10 @@ import androidx.annotation.NonNull;
 import com.android.launcher3.AppFilter;
 import com.android.launcher3.lineage.trust.db.TrustComponent;
 import com.android.launcher3.lineage.trust.db.TrustDatabaseHelper;
+import com.android.launcher3.util.LabelComparator;
 
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 public class LoadTrustComponentsTask extends AsyncTask<Void, Integer, List<TrustComponent>> {
@@ -88,7 +89,7 @@ public class LoadTrustComponentsTask extends AsyncTask<Void, Integer, List<Trust
             }
         }
 
-        Collections.sort(list, (a, b) -> a.getLabel().compareTo(b.getLabel()));
+        list.sort(Comparator.comparing(TrustComponent::getLabel, new LabelComparator()));
 
         return list;
     }
