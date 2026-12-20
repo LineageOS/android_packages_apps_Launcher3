@@ -108,7 +108,7 @@
         <display-option
             launcher:name="Narrow Tall"
             launcher:minWidthDps="320"
-            launcher:minHeightDps="800"
+            launcher:minHeightDps="1200"
             launcher:iconImageSize="64"
             launcher:iconTextSize="14.0"
             launcher:allAppsIconSize="56"
