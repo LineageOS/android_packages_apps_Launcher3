@@ -234,6 +234,7 @@
         launcher:numHotseatIcons="6"
         launcher:numAllAppsColumns="6"
         launcher:inlineNavButtonsEndSpacing="@dimen/taskbar_button_margin_6_5"
+        launcher:allAppsSpecsId="@xml/spec_tablet_all_apps"
         launcher:devicePaddingId="@xml/paddings_6x5"
         launcher:dbFile="launcher_6_by_5.db"
         launcher:defaultLayoutId="@xml/default_workspace_6x5"
