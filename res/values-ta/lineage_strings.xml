@@ -39,7 +39,7 @@
     <string name="msg_minus_one_on_left">முதன்மைமுகப்பிற் வலந்தள்ளுகையில்</string>
     <string name="msg_minus_one_on_right">முதன்மைமுகப்பிற் இடந்தள்ளுகையில்</string>
     <string name="pref_sleep_gesture_title">உறங்க இருமுறை தட்டு</string>
-    <string name="pref_sleep_gesture_summary">திரையணைக்க முகப்பின் ெவறுவெளியில் இருமுறை தட்டு</string>
+    <string name="pref_sleep_gesture_summary">திரையணைக்க முகப்பின் வெறுவெளியில் இருமுறை தட்டு</string>
     <string name="trust_apps_manager_name">மறைப்பாதுகாப்புச் செயலி</string>
     <string name="trust_apps_auth_manager">மறைப்பாதுகாப்புச் செயலியாளப் பூட்டுத்திற</string>
     <string name="trust_apps_auth_open_app">%1$s திறக்க மெய்ப்பி</string>
