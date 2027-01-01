@@ -28,7 +28,7 @@
     <string name="drawer_open_keyboard_title">தேடல்தொடங்கத் தள்ளுக</string>
     <string name="drawer_open_keyboard_summary">இழுவைதோன்றின் விசைப்பலகைதிற</string>
     <string name="pref_sleep_gesture_title">உறங்க இருமுறை தட்டு</string>
-    <string name="pref_sleep_gesture_summary">திரையணைக்க முகப்பின் ெவறுவெளியில் இருமுறை தட்டு</string>
+    <string name="pref_sleep_gesture_summary">திரையணைக்க முகப்பின் வெறுவெளியில் இருமுறை தட்டு</string>
     <string name="trust_apps_manager_name">மறைப்பாதுகாப்புச் செயலி</string>
     <string name="trust_apps_auth_manager">மறைப்பாதுகாப்புச் செயலியாளப் பூட்டுத்திற</string>
     <string name="trust_apps_auth_open_app">%1$s திறக்க மெய்ப்பி</string>
